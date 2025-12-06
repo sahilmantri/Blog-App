@@ -1,0 +1,24 @@
+<% posts.forEach(post => { %>
+    <a href="/post/<%= post._id %>">
+    <ul>
+        <li>
+            <h1><%= post.title %></h1>
+            <p><%= post.body %></p>
+            <p><%= post.author %></p>
+            <p><%= post.createdAt.toDateString() %></p>
+        </li>
+    </ul>
+    </a>
+<% }); %>
+
+<nav aria-label="...">
+  <ul class="pagination">
+    <li class="page-item <%= prev ? '' : 'disabled' %>" >
+      <a class="page-link" href="<%= prev ? `/?page=${prev}` : '#' %>">Previous</a>
+    </li>
+    <li class="page-item <%= next ? '' : 'disabled' %>">
+      <a class="page-link" href="<%= next ? `/?page=${next}` : '#' %>">Next</a>
+    </li>
+  </ul>
+</nav>
+
